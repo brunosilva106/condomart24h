@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-brand: #05b3d6;
+  --color-brand-dark: #049bb8;
+  --color-ink: #1f262e;
+  --color-muted: #5b6773;
+  --color-ice: #eaf6ff;
+  --color-wash: #f3f7fb;
+  --color-footer: #1b242c;
+  --color-whatsapp: #25d366;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100svh;
+}
