@@ -1,3 +1,5 @@
+import { withBase } from "../lib/site"
+
 export type UnitKind = "condominio" | "empresa"
 
 export type Unit = {
@@ -148,8 +150,10 @@ export const units: Unit[] = [
     address: "Jardim Los Angeles, São Paulo, SP",
     image: "/units/place-vendome.jpg",
   },
-].map((unit) => ({
+].map((unit: Omit<Unit, "kind"> & { kind: string }) => ({
   ...unit,
+  image: withBase(unit.image),
+  gallery: unit.gallery?.map(withBase),
   kind: unit.kind as UnitKind,
   description: unit.description ?? defaultDescription(unit.name),
 }))

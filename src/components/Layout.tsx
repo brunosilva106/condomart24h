@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react"
 import { Link, NavLink, useLocation } from "react-router-dom"
 import { Menu, X } from "lucide-react"
-import { site, whatsappUrl } from "../lib/site"
+import { site, whatsappUrl, withBase } from "../lib/site"
 
 const links = [
   { to: "/", label: "Início" },
@@ -42,7 +42,7 @@ export function Header() {
         <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
           {links.map((link) =>
             link.to.startsWith("/#") ? (
-              <a key={link.to} href={onHome ? link.to.slice(1) : link.to} className="hover:text-brand">
+              <a key={link.to} href={onHome ? link.to.slice(1) : withBase(link.to)} className="hover:text-brand">
                 {link.label}
               </a>
             ) : (
@@ -82,7 +82,7 @@ export function Header() {
           <div className="flex flex-col gap-3 text-sm font-medium">
             {links.map((link) =>
               link.to.startsWith("/#") ? (
-                <a key={link.to} href={onHome ? link.to.slice(1) : link.to}>
+                <a key={link.to} href={onHome ? link.to.slice(1) : withBase(link.to)}>
                   {link.label}
                 </a>
               ) : (
@@ -120,22 +120,22 @@ export function Footer() {
           <p className="text-sm font-semibold">Serviços</p>
           <ul className="mt-3 space-y-2 text-sm text-white/70">
             <li>
-              <a href="/#conceito" className="hover:text-white">
+              <a href={withBase("/#conceito")} className="hover:text-white">
                 Implementação
               </a>
             </li>
             <li>
-              <a href="/#conceito" className="hover:text-white">
+              <a href={withBase("/#conceito")} className="hover:text-white">
                 Gestão completa
               </a>
             </li>
             <li>
-              <a href="/#contato" className="hover:text-white">
+              <a href={withBase("/#contato")} className="hover:text-white">
                 Consultoria
               </a>
             </li>
             <li>
-              <a href="/#conceito" className="hover:text-white">
+              <a href={withBase("/#conceito")} className="hover:text-white">
                 Manutenção
               </a>
             </li>
