@@ -17,7 +17,7 @@ import {
 import { Link } from "react-router-dom"
 import { faqs } from "../data/faqs"
 import { units } from "../data/units"
-import { site, whatsappUrl } from "../lib/site"
+import { site, whatsappUrl, withBase } from "../lib/site"
 
 export function Home() {
   useEffect(() => {
@@ -42,7 +42,7 @@ function Hero() {
   return (
     <section className="relative flex min-h-svh items-center justify-center overflow-hidden">
       <img
-        src="/units/edificio-sena.jpg"
+        src={withBase("/units/edificio-sena.jpg")}
         alt="Mini mercado Condomart24h"
         className="absolute inset-0 h-full w-full object-cover"
       />
@@ -317,7 +317,7 @@ function Brands() {
           variedade e confiança em cada compra.
         </p>
         <img
-          src="/brands/parceiros.jpg"
+          src={withBase("/brands/parceiros.jpg")}
           alt="Marcas parceiras: Coca-Cola, Nestlé, Heineken, Del Valle, Red Bull, Nutella, Pilão, Guaraná Antarctica e outras"
           className="mx-auto mt-10 w-full max-w-4xl rounded-xl"
         />
